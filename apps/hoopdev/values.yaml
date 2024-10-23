@@ -1,14 +1,12 @@
 config:
-  POSTGRES_DB_URI: "{{ secretRef:hoop-dev:DB_URI }}"
-  API_URL: 'hoop.dev.dispatchhealth.com'
-  IDP_CLIENT_ID: "{{ secretRef:hoop-dev:IDP_CLIENT_ID }}"
-  IDP_CLIENT_SECRET: "{{ secretRef:hoop-dev:IDP_CLIENT_SECRET }}"
-  IDP_ISSUER: "{{ secretRef:hoop-dev:IDP_ISSUER  }}"
+  POSTGRES_DB_URI: 'postgres://wale:ranDomPassWord@localhost:5432/ps-db'
+  API_URL: 'localhost:8009'
+  JWT_SECRET_KEY: 'q/BB4UdXE7E8v8waKaAGbRYRfA9ZFQ69+xXk+dS5IzyBgHC4CuDOlfjC6wbfrtJbtYPioTx1VPoKt8F9cw/1o/jHPVccKtuUdFoE+oR+ZULkECJSt9x1CP47xUXYojPK1VSL8rqSsr5mwGNVBAawuyYWs9XQ7O3TJfgYugYWwq8='
   LOG_LEVEL: 'debug'
   LOG_ENCODING: 'json'
 
 persistence:
   # -- Use persistent volume for write ahead log sessions
   enabled: true
-  storageClassName: ebs-sc
+  storageClassName: manual
   size: 2Gi

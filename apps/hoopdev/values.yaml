@@ -1,0 +1,14 @@
+config:
+  POSTGRES_DB_URI: "{{ secretRef:hoop-dev:DB_URI }}"
+  API_URL: 'hoop.dev.dispatchhealth.com'
+  IDP_CLIENT_ID: "{{ secretRef:hoop-dev:IDP_CLIENT_ID }}"
+  IDP_CLIENT_SECRET: "{{ secretRef:hoop-dev:IDP_CLIENT_SECRET }}"
+  IDP_ISSUER: "{{ secretRef:hoop-dev:IDP_ISSUER  }}"
+  LOG_LEVEL: 'debug'
+  LOG_ENCODING: 'json'
+
+persistence:
+  # -- Use persistent volume for write ahead log sessions
+  enabled: true
+  storageClassName: ebs-sc
+  size: 2Gi

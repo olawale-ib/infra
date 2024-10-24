@@ -1,7 +1,7 @@
 config:
   POSTGRES_DB_URI: 'postgres://wale:ranDomPassWord@localhost:5432/ps-db'
-  API_URL: 'localhost:8009'
-  JWT_SECRET_KEY: 'q/BB4UdXE7E8v8waKaAGbRYRfA9ZFQ69+xXk+dS5IzyBgHC4CuDOlfjC6wbfrtJbtYPioTx1VPoKt8F9cw/1o/jHPVccKtuUdFoE+oR+ZULkECJSt9x1CP47xUXYojPK1VSL8rqSsr5mwGNVBAawuyYWs9XQ7O3TJfgYugYWwq8='
+  API_URL: 'http://127.0.0.1:8009'
+  JWT_SECRET_KEY: ''
   LOG_LEVEL: 'debug'
   LOG_ENCODING: 'json'
 

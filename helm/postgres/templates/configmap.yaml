@@ -6,5 +6,5 @@ metadata:
     app: postgres
 data:
   POSTGRES_DB: ps-db
-  POSTGRES_USER: wale
+  POSTGRES_USER: user1
   POSTGRES_PASSWORD: ranDomPassWord

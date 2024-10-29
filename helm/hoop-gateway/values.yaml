@@ -1,0 +1,97 @@
+## Default values for hoop.
+## This is a YAML-formatted file.
+## Declare variables to be passed into your templates.
+
+# Refer to this guide for more details: https://hoop.dev/docs/self-hosting/kubernetes
+# -- Define a custom image configuration
+image:
+  gw:
+    repository:
+    pullPolicy:
+    tag:
+
+# -- Enable the default agent
+defaultAgent:
+  enabled: false
+
+# hoop gateway configuration. Please refer to https://hoop.dev/docs/self-hosting
+config:
+  POSTGRES_DB_URI:
+  API_URL:
+  JWTJWT_SECRET_KEY:
+  LOG_ENCODING:
+  LOG_LEVEL:
+  LOG_GRPC:
+  # ASK_AI_CREDENTIALS:
+  # GOOGLE_APPLICATION_CREDENTIALS_JSON:
+  # PLUGIN_AUDIT_PATH:
+  # PLUGIN_INDEX_PATH:
+  # notification:
+  #   slackBotToken:
+  #   bridgeUrl:
+
+ingressApi:
+  # -- Enables Ingress
+  enabled:
+  ingressClassName:
+  # -- Ingress annotations (values are templated)
+  annotations:
+    # kubernetes.io/tls-acme: "true"
+
+  # -- Ingress hostname for API
+  # host: hoop.yourdomain.tld
+  # -- TLS configuration
+  # tls:
+  # - hosts:
+  #   - api01.domain.tld
+  #   - api02.domain.tld
+
+
+ingressGrpc:
+  # -- Enables Ingress
+  enabled:
+  ingressClassName:
+  # -- Ingress annotations (values are templated)
+  annotations:
+    # kubernetes.io/tls-acme: "true"
+
+  # -- Ingress hostname for gRPC
+  # host: hoop.yourdomain.tld
+  # -- TLS configuration
+  # tls:
+  # - hosts:
+  #   - grpc01.domain.tld
+  #   - grpc02.domain.tld
+
+# -- Define persistence to sessions
+persistence:
+  # -- Use persistent volume for write ahead log sessions
+  enabled:
+  storageClassName:
+
+  # -- Size of persistent volume claim
+  size:
+  # annotations: {}
+
+# -- Deployment strategy
+deploymentStrategy:
+  type: Recreate
+
+# -- Node labels for pod assignment
+nodeSelector:
+
+# -- Toleration labels for pod assignment
+tolerations:
+
+# -- Affinity settings for pod assignment
+affinity:
+
+# -- CPU/Memory resource requests/limits
+resources:
+  gw:
+    limits:
+      cpu:
+      memory:
+    requests:
+      cpu:
+      memory:

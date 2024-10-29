@@ -1,0 +1,41 @@
+name: Generate helm-docs
+
+on:
+  push:
+    paths:
+      - 'helm/**'
+      - '!helm/**/*.md'
+    branches:
+      - main
+
+  pull_request:
+    paths:
+      - 'helm/**'
+      - '!helm/**/*.md'
+
+jobs:
+  generate-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.INFRA_TOKEN }}
+
+      - name: Generate
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install norwoodj/tap/helm-docs
+          helm-docs
+
+      - name: Commit
+        run: |
+          git_status=$(git status --porcelain helm)
+          if [[ "$git_status" != "" ]]; then
+            git config user.name "olawale_ib"
+            git config user.email "afeezmusa215@gmail.com"
+            git add .
+            git commit -m "helm-docs: generate" || exit 0
+            git push
+          fi

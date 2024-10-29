@@ -10,9 +10,7 @@ A Helm chart for Hoop
 |-----|------|---------|-------------|
 | affinity | string | `nil` | Affinity settings for pod assignment |
 | config.API_URL | string | `nil` |  |
-| config.IDP_CLIENT_ID | string | `nil` |  |
-| config.IDP_CLIENT_SECRET | string | `nil` |  |
-| config.IDP_ISSUER | string | `nil` |  |
+| config.JWTJWT_SECRET_KEY | string | `nil` |  |
 | config.LOG_ENCODING | string | `nil` |  |
 | config.LOG_GRPC | string | `nil` |  |
 | config.LOG_LEVEL | string | `nil` |  |
@@ -27,7 +25,6 @@ A Helm chart for Hoop
 | ingressGrpc.enabled | string | `nil` | Enables Ingress |
 | ingressGrpc.ingressClassName | string | `nil` |  |
 | nodeSelector | string | `nil` | Node labels for pod assignment |
-| owner | string | `nil` |  |
 | persistence | object | `{"enabled":null,"size":null,"storageClassName":null}` | Define persistence to sessions |
 | persistence.enabled | string | `nil` | Use persistent volume for write ahead log sessions |
 | persistence.size | string | `nil` | Size of persistent volume claim |

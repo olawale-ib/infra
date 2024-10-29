@@ -1,0 +1,18 @@
+name: Test Charts
+
+on:
+  pull_request:
+    paths:
+      - helm/**
+      - "!helm/**/*.md"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Lint Charts
+        shell: bash
+        run: make lint-helm

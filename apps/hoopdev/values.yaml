@@ -8,5 +8,5 @@ config:
 persistence:
   # -- Use persistent volume for write ahead log sessions
   enabled: true
-  storageClassName: manual
+  storageClassName: hostpath
   size: 2Gi

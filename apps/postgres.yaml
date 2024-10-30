@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: hoop-dev
+  name: postgres
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -14,12 +14,12 @@ spec:
     syncOptions:
       - CreateNamespace=true
   source:
-    repoURL: https://releases.hoop.dev
-    path: 
-    targetRevision: "1.27.2"
+    repoURL: https://github.com/olawale-ib/infra.git
+    targetRevision: helm.postgres-20241029T132849
+    path: helm/postgres
     helm:
-      valueFiles:
-        - values.yaml
+      values: |
+        replicas: 1
   destination:
     server: https://kubernetes.default.svc
-    namespace: hoop-dev
+    namespace: postgres

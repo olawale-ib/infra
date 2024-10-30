@@ -14,12 +14,12 @@ spec:
     syncOptions:
       - CreateNamespace=true
   source:
-    chart: hoop-chart
-    repoURL: https://releases.hoop.dev
-    targetRevision: "1.27.2"
+    repoURL: https://github.com/olawale-ib/infra.git
+    targetRevision: helm.hoop-gateway-20241029T132849
+    path: helm/hoop-gateway
     helm:
       valueFiles:
-        - values.yaml
+      - values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: hoop-dev
